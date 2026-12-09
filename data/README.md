@@ -35,7 +35,19 @@ FROM `datanerd-tech.course_claude.job_postings_fact`;
 
 Every table and column has a description.
 
-<!-- TODO: sandbox setup steps + Claude BigQuery connector steps -->
+**Setup steps**
+
+1. Open the [BigQuery console](https://console.cloud.google.com/bigquery) and sign in with your Google account.
+2. Create a project when the console asks for one. Skip any billing step: a project without billing is a [BigQuery sandbox](https://cloud.google.com/bigquery/docs/sandbox). Copy its **project ID**.
+3. Open the [course dataset](https://console.cloud.google.com/bigquery?p=datanerd-tech&d=course_claude&page=dataset), select your own project at the top, and run the query above.
+4. In the Claude desktop app, add the **Google Cloud BigQuery** connector and sign in with the same Google account.
+5. Start a new session and give Claude your project ID:
+
+```
+Use the BigQuery connector and run queries in my project your-project-id. Connect to the dataset datanerd-tech.course_claude and list its tables with row counts.
+```
+
+> "Access Denied in project datanerd-tech" means Claude ran the query in the course project. Tell it your own project ID again.
 
 ## Good to know
 
